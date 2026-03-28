@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maheshwaran D — Backend & Full-Stack Developer skilled in Python, Django, AI systems, and scalable APIs. Available for freelance and full-time opportunities." />
+  <meta name="keywords" content="Maheshwaran, Backend Developer, Full-Stack, Python, Django, API, Tamil Nadu, India, Portfolio" />
+  <meta name="author" content="Maheshwaran D" />
+  <meta property="og:title" content="Maheshwaran D | Backend & Full-Stack Developer" />
+  <meta property="og:description" content="Building scalable backend systems and intelligent applications." />
+  <meta property="og:type" content="website" />
+  <title>Maheshwaran D | Backend & Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="enhancements.css" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-content">
+      <div class="loader-logo">&lt;<span>Mahesh</span>/&gt;</div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-text" id="loaderText">Initializing...</div>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast-notification" id="toastNotification" role="alert" aria-live="polite">
+    <div class="toast-icon" id="toastIcon"></div>
+    <div class="toast-body">
+      <strong id="toastTitle"></strong>
+      <span id="toastMsg"></span>
+    </div>
+    <button class="toast-close" id="toastClose" aria-label="Close notification">&times;</button>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Mahesh<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <canvas id="particleCanvas"></canvas>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for Projects
+      </div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">Maheshwaran D</span>
+      </h1>
+      <div class="hero-role">
+        <span class="role-prefix">I build </span>
+        <span class="role-rotator" id="roleRotator">scalable backend systems</span>
+      </div>
+      <p class="hero-tagline">
+        Building scalable backend systems and intelligent applications
+      </p>
+      <p class="hero-description">
+        Backend &amp; Full-Stack Developer specializing in <strong>Python</strong>, <strong>Django</strong>,
+        and <strong>REST APIs</strong>. I build secure, scalable web applications and
+        high-performance backend systems that drive real business impact.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>View My Work</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">3+</span>
+          <span class="stat-label">Projects Shipped</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">7.9</span>
+          <span class="stat-label">CGPA (M.Tech)</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">3+</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">The Developer Behind the Code</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="avatar-wrapper">
+            <div class="avatar-ring ring-1"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-core">
+              <div class="avatar-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+            </div>
+            <div class="floating-badge badge-python">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="22" alt="Python" />
+            </div>
+            <div class="floating-badge badge-django">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" width="22" alt="Django" />
+            </div>
+            <div class="floating-badge badge-git">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="22" alt="Git" />
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="about-intro">
+            I'm a passionate <strong>Backend & Full-Stack Developer</strong> from Tamil Nadu, India, pursuing my 
+            M.Tech in Computer Science. I specialize in building robust, secure, and performant 
+            systems that solve real-world problems.
+          </p>
+          <p class="about-body">
+            My expertise spans the full development cycle — from designing clean RESTful APIs 
+            and efficient database schemas to integrating AI/ML capabilities into production 
+            applications. I thrive in building systems that scale.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <div class="highlight-icon">🎓</div>
+              <div>
+                <strong>M.Tech CSE</strong>
+                <span>Graduating 2027 · CGPA 7.9</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">📍</div>
+              <div>
+                <strong>Tamil Nadu, India</strong>
+                <span>Open to Remote & Freelance</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">💼</div>
+              <div>
+                <strong>DUO DEV Technology</strong>
+                <span>Frontend Development Intern</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-socials">
+            <a href="https://github.com/Mahesh6885" target="_blank" rel="noopener" class="social-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/mahesh6380/" target="_blank" rel="noopener" class="social-btn social-linkedin">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="skills section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Technical Arsenal</span>
+        <h2 class="section-title">Skills & Technologies</h2>
+        <p class="section-subtitle">A curated set of tools I wield to craft exceptional software.</p>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">💻</span>
+            <h3>Programming Languages</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="18" alt="Python" />
+              Python
+            </div>
+            <div class="skill-pill skill-primary">SQL</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">⚙️</span>
+            <h3>Backend Development</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" width="18" alt="Django" />
+              Django
+            </div>
+            <div class="skill-pill skill-primary">REST APIs</div>
+            <div class="skill-pill">Django REST Framework</div>
+            <div class="skill-pill">Authentication &amp; Sessions</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🌐</span>
+            <h3>Frontend</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="18" alt="HTML" />
+              HTML
+            </div>
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="18" alt="CSS" />
+              CSS
+            </div>
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="18" alt="JavaScript" />
+              JavaScript
+            </div>
+            <div class="skill-pill">Responsive Design</div>
+            <div class="skill-pill">Bootstrap</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🗄️</span>
+            <h3>Databases</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="18" alt="MySQL" />
+              MySQL
+            </div>
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="18" alt="PostgreSQL" />
+              PostgreSQL
+            </div>
+            <div class="skill-pill">SQLite3</div>
+            <div class="skill-pill">ORM</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🛠️</span>
+            <h3>Tools &amp; Platforms</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="18" alt="Git" />
+              Git
+            </div>
+            <div class="skill-pill skill-primary">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="18" alt="GitHub" />
+              GitHub
+            </div>
+            <div class="skill-pill">VS Code</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🧠</span>
+            <h3>Core Concepts</h3>
+          </div>
+          <div class="skill-pills">
+            <div class="skill-pill">Full-Stack Development</div>
+            <div class="skill-pill">OOP Principles</div>
+            <div class="skill-pill">Database Design</div>
+            <div class="skill-pill">API Integration</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Featured Work</span>
+        <h2 class="section-title">Projects That Deliver Impact</h2>
+        <p class="section-subtitle">Real-world solutions built with precision, security, and scalability in mind.</p>
+      </div>
+      <div class="projects-grid">
+
+        <!-- Project 1: E-Commerce Web Application -->
+        <article class="project-card project-featured" id="project-ecommerce">
+          <div class="project-number">01</div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag tag-fullstack">Full-Stack</span>
+              <span class="tag tag-django">Django</span>
+            </div>
+            <h3 class="project-title">E-Commerce Web Application</h3>
+            <p class="project-desc">
+              A full-stack web application that allows users to browse products, view product details,
+              add items to a shopping cart, and manage purchases through a responsive interface.
+              Integrates frontend and backend logic to handle product listings, user interactions,
+              and order processing efficiently, demonstrating real-world web development practices.
+            </p>
+            <ul class="project-impact">
+              <li>🛒 Complete product browsing, cart management, and order processing</li>
+              <li>⚙️ Django-powered backend with clean MVC architecture and ORM</li>
+              <li>📱 Responsive UI built with Bootstrap and jQuery for seamless UX</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">Django</span>
+              <span class="tech-chip">SQLite3</span>
+              <span class="tech-chip">Bootstrap</span>
+              <span class="tech-chip">jQuery</span>
+              <span class="tech-chip">Pillow</span>
+              <span class="tech-chip">Git</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Mahesh6885" target="_blank" rel="noopener" class="project-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            </div>
+          </div>
+          <div class="project-visual pv-fullstack">
+            <div class="pv-icon">🛍️</div>
+          </div>
+        </article>
+
+        <!-- Project 2: Attendance Monitoring System -->
+        <article class="project-card" id="project-attendance">
+          <div class="project-number">02</div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag tag-fullstack">Full-Stack</span>
+              <span class="tag tag-docker">Docker</span>
+            </div>
+            <h3 class="project-title">Attendance Monitoring System</h3>
+            <p class="project-desc">
+              A full-stack attendance tracking platform with a React frontend and backend APIs.
+              Supports authentication, real-time attendance tracking, and attendance analytics
+              through a responsive interface, integrating face data for recognition workflows.
+            </p>
+            <ul class="project-impact">
+              <li>🔐 Secure authentication with real-time attendance tracking & analytics</li>
+              <li>🔗 Backend API integration (Node) with face data recognition workflows</li>
+              <li>🐳 Docker containerized for portable and scalable deployment</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-chip">React.js</span>
+              <span class="tech-chip">JavaScript</span>
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">Backend APIs</span>
+              <span class="tech-chip">Face Data Integration</span>
+              <span class="tech-chip">Docker</span>
+              <span class="tech-chip">Git</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Mahesh6885" target="_blank" rel="noopener" class="project-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            </div>
+          </div>
+          <div class="project-visual pv-ai">
+            <div class="pv-icon">🎓</div>
+          </div>
+        </article>
+
+        <!-- Project 3: Quiz Web Application -->
+        <article class="project-card" id="project-quiz">
+          <div class="project-number">03</div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag tag-django">Django</span>
+              <span class="tag tag-web">Web App</span>
+            </div>
+            <h3 class="project-title">Quiz Web Application</h3>
+            <p class="project-desc">
+              A Django-based quiz platform where users can answer questions sequentially,
+              submit responses, and view their final score. The system dynamically stores
+              questions and results using a database and provides a clean, intuitive user experience.
+            </p>
+            <ul class="project-impact">
+              <li>⚡ Sequential question engine with dynamic database-driven content</li>
+              <li>📊 Instant score calculation and result display upon completion</li>
+              <li>🔐 Clean, secure session management throughout the quiz flow</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-chip">Django</span>
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">JavaScript</span>
+              <span class="tech-chip">HTML/CSS</span>
+              <span class="tech-chip">SQL Database</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Mahesh6885" target="_blank" rel="noopener" class="project-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            </div>
+          </div>
+          <div class="project-visual pv-quiz">
+            <div class="pv-icon">🧠</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE SECTION ===== -->
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Journey</span>
+        <h2 class="section-title">Experience & Education</h2>
+      </div>
+      <div class="timeline">
+
+        <!-- Internship -->
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot dot-work"></div>
+          <div class="timeline-card">
+            <div class="tc-header">
+              <div>
+                <span class="tc-type">💼 Internship</span>
+                <h3 class="tc-title">Frontend Developer</h3>
+                <span class="tc-org">DUO DEV Technology</span>
+              </div>
+              <span class="tc-period">Recent</span>
+            </div>
+            <ul class="tc-bullets">
+              <li>Developed responsive, pixel-perfect UI components for production web applications</li>
+              <li>Collaborated with senior developers on real-world client projects</li>
+              <li>Applied modern CSS techniques and JavaScript to enhance user experience</li>
+              <li>Gained hands-on experience in agile development workflows</li>
+            </ul>
+            <div class="tc-skills">
+              <span class="tc-chip">HTML/CSS</span>
+              <span class="tc-chip">JavaScript</span>
+              <span class="tc-chip">Responsive Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- M.Tech -->
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot dot-edu"></div>
+          <div class="timeline-card">
+            <div class="tc-header">
+              <div>
+                <span class="tc-type">🎓 Education</span>
+                <h3 class="tc-title">M.Tech in Computer Science</h3>
+                <span class="tc-org">Tamil Nadu, India</span>
+              </div>
+              <span class="tc-period">2025 – 2027</span>
+            </div>
+            <p class="tc-desc">
+              Pursuing advanced concepts in software engineering, AI, algorithms, and system design. 
+              Maintaining a strong academic record while actively building real-world projects.
+            </p>
+            <div class="tc-cgpa">
+              <span class="cgpa-label">CGPA</span>
+              <span class="cgpa-value">7.9 / 10</span>
+              <div class="cgpa-bar"><div class="cgpa-fill" style="width: 79%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="timeline-item" data-aos>
+          <div class="timeline-dot dot-cert"></div>
+          <div class="timeline-card">
+            <div class="tc-header">
+              <div>
+                <span class="tc-type">🏅 Certifications</span>
+                <h3 class="tc-title">Professional Certifications</h3>
+                <span class="tc-org">Infosys Springboard</span>
+              </div>
+            </div>
+            <div class="cert-grid">
+              <div class="cert-item">
+                <div class="cert-icon">📊</div>
+                <div>
+                  <strong>Python for Data Science</strong>
+                  <span>Infosys Springboard</span>
+                </div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-icon">🐍</div>
+                <div>
+                  <strong>Introduction to Python</strong>
+                  <span>Infosys Springboard</span>
+                </div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-icon">🌐</div>
+                <div>
+                  <strong>Full Stack Development</strong>
+                  <span>Infosys Springboard</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-glow"></div>
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Ready to Build Something Great?</h2>
+          <p class="section-subtitle">
+            Whether you need a scalable backend, a full-stack application, or an AI-powered tool — 
+            I'm ready to turn your vision into a high-performing product.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Let's Connect</h3>
+            <p>I'm currently open to freelance projects, remote roles, and exciting collaborations. Reach out and let's create something impactful.</p>
+
+            <div class="contact-items">
+              <a href="mailto:maheshdmahi740@gmail.com" class="contact-item" id="contact-email">
+                <div class="ci-icon">✉️</div>
+                <div>
+                  <span class="ci-label">Email</span>
+                  <span class="ci-value">maheshdmahi740@gmail.com</span>
+                </div>
+              </a>
+              <a href="https://github.com/Mahesh6885" target="_blank" rel="noopener" class="contact-item" id="contact-github">
+                <div class="ci-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <div>
+                  <span class="ci-label">GitHub</span>
+                  <span class="ci-value">github.com/Mahesh6885</span>
+                </div>
+              </a>
+              <a href="https://linkedin.com/in/mahesh6380/" target="_blank" rel="noopener" class="contact-item" id="contact-linkedin">
+                <div class="ci-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div>
+                  <span class="ci-label">LinkedIn</span>
+                  <span class="ci-value">linkedin.com/in/mahesh6380</span>
+                </div>
+              </a>
+              <div class="contact-item contact-location" id="contact-location">
+                <div class="ci-icon">📍</div>
+                <div>
+                  <span class="ci-label">Location</span>
+                  <span class="ci-value">Tamil Nadu, India · Remote OK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="cf-name">Your Name <span class="field-required">*</span></label>
+                <input type="text" id="cf-name" name="name"
+                  placeholder="John Smith" autocomplete="name" />
+                <span class="field-error" id="err-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="cf-email">Email Address <span class="field-required">*</span></label>
+                <input type="email" id="cf-email" name="email"
+                  placeholder="john@company.com" autocomplete="email" />
+                <span class="field-error" id="err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="cf-project">Project Type</label>
+                <select id="cf-project" name="project_type">
+                  <option value="">Select project type...</option>
+                  <option value="Backend API Development">Backend API Development</option>
+                  <option value="Full-Stack Web App">Full-Stack Web App</option>
+                  <option value="Django / Python Project">Django / Python Project</option>
+                  <option value="Freelance Project">Freelance Project</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message <span class="field-required">*</span></label>
+                <textarea id="cf-message" name="message"
+                  placeholder="Tell me about your project..." rows="5"></textarea>
+                <span class="field-error" id="err-message"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                <span class="btn-spinner" id="btnSpinner" aria-hidden="true"></span>
+                <span class="btn-text" id="btnText">Send Message</span>
+                <svg id="btnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="success-icon">✅</div>
+              <h4>Message Sent!</h4>
+              <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+              <button class="btn btn-secondary" id="sendAnotherBtn" style="margin-top:16px">
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#home" class="nav-logo footer-logo">
+          <span class="logo-bracket">&lt;</span>Mahesh<span class="logo-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">Building scalable backend systems and intelligent applications.</p>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p class="footer-copy">© 2026 Maheshwaran D. Crafted with passion & precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="enhancements.js"></script>
+</body>
+</html>
